@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Competition data is supplied separately and must remain private.
+O3_inspect/
+data/raw/
+*.zip
+
+# Generated artifacts and large model files
+artifacts/
+models/
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.log
+
+# Temporary submissions; reviewed candidates remain tracked.
+submissions/temp/
+
