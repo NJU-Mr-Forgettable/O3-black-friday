@@ -83,6 +83,8 @@ python scripts/check_with_official.py `
   --data-dir "O3_inspect/O3_赢在黑五_资料包/正式盲评包"
 ```
 
+一号任务的基础需求模型已可运行，见[运行命令与结果说明](docs/demand_model.md)。
+
 运行测试：
 
 ```powershell
