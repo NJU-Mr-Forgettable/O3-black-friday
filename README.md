@@ -85,6 +85,26 @@ python scripts/check_with_official.py `
 
 一号任务的基础需求模型已可运行，见[运行命令与结果说明](docs/demand_model.md)。
 
+二号任务的价格响应模型（随机实验因果估计、SKU 弹性、类目分流、深折扣饱和）也已可运行：
+
+```powershell
+python scripts/run_elasticity.py `
+  --data-dir "O3_inspect/O3_赢在黑五_资料包/开发自测包" `
+  --out artifacts/elasticity/development.json `
+  --tiers-out artifacts/elasticity/development-tiers.csv `
+  --report artifacts/elasticity/development-report.json `
+  --validate-dev
+
+python scripts/run_elasticity.py `
+  --data-dir "O3_inspect/O3_赢在黑五_资料包/正式盲评包" `
+  --out artifacts/elasticity/official.json `
+  --tiers-out artifacts/elasticity/official-tiers.csv `
+  --report artifacts/elasticity/official-report.json `
+  --base-demand artifacts/demand/official.csv
+```
+
+三号用 `PriceResponseModel.load("artifacts/elasticity/official.json").multiplier_matrix(discounts)` 把一号的原价需求换算成折扣后需求。方法与验证见[价格响应模型说明](docs/elasticity_model.md)。
+
 运行测试：
 
 ```powershell
