@@ -1,19 +1,3 @@
-"""Local submission validation for the evaluation & integration workstream.
-
-Checks the official ``sku_id,date,discount`` submission format against the
-immutable data package without relying on the official checker:
-
-- header, row/column layout, parseable discounts and date format;
-- duplicate rows and exact SKU/date coverage (1,000 SKUs x 7 days);
-- legal discount tiers only;
-- gross-margin floor (warning by default, error with ``strict_margin``).
-
-The official rule "any day's gross margin below 5% zeroes that SKU's
-seven-day GMV" is reported as a warning so the checker never rejects a
-structurally valid submission, matching ``optimize.solve`` behavior for
-SKUs that violate the margin even at full price.
-"""
-
 from __future__ import annotations
 
 import argparse
