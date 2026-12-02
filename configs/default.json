@@ -5,6 +5,9 @@
   "official_budget": 661600.0,
   "budget_tolerance": 2000.0,
   "recommended_official_subsidy_ceiling": 657600.0,
-  "random_seed": 20261124
+  "random_seed": 20261124,
+  "optimizer": {
+    "subsidy_reserve": 4000.0
+  }
 }
 
