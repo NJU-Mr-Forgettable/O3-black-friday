@@ -10,6 +10,12 @@ from typing import Any
 
 
 REQUIRED_BATCH_FILES = ("history.csv", "promo_skus.csv", "constraints.json")
+PROTECTED_BATCH_FILES = (
+    "history.csv",
+    "promo_skus.csv",
+    "constraints.json",
+    "sample_submission.csv",
+)
 
 
 @dataclass(frozen=True)
@@ -30,6 +36,16 @@ def validate_batch_dir(data_dir: str | Path) -> Path:
     if missing:
         raise FileNotFoundError(f"数据目录缺少文件：{', '.join(missing)}；目录={path}")
     return path
+
+
+def ensure_safe_output(output: str | Path, data_dir: str | Path) -> Path:
+    """Return the resolved output path, rejecting official input files."""
+    data_path = Path(data_dir).expanduser().resolve()
+    output_path = Path(output).expanduser().resolve()
+    protected = {(data_path / name).resolve() for name in PROTECTED_BATCH_FILES}
+    if output_path in protected:
+        raise ValueError("输出路径不能覆盖官方数据文件")
+    return output_path
 
 
 def read_constraints(data_dir: str | Path) -> dict[str, Any]:
