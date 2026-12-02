@@ -1,4 +1,4 @@
-"""Optimization contracts shared by demand, elasticity, and evaluation."""
+"""Discount optimization under margin, shared-stock and subsidy-budget constraints."""
 
 from __future__ import annotations
 
@@ -30,8 +30,6 @@ class PricingDecision:
 
 @dataclass(frozen=True)
 class PricingPlan:
-    """Simulated seven-day outcome for one SKU."""
-
     sku_id: str
     discounts: tuple[float, ...]
     sales: tuple[float, ...]
@@ -98,6 +96,7 @@ def build_problem(
     subsidy_budget: float,
     min_margin: float = MIN_MARGIN,
 ) -> PricingProblem:
+    """Build validated arrays; missing multiplier tiers are interpolated."""
     sku_rows = tuple(skus)
     date_rows = tuple(dates)
     if not sku_rows:
@@ -187,6 +186,7 @@ def build_problem(
 
 
 def _simulate(problem: PricingProblem, index: int, discounts: Sequence[float]) -> PricingPlan:
+    """Sequentially sell against the shared stock for one SKU."""
     sku = problem.skus[index]
     stock = float(sku.promo_stock)
     sales: list[float] = []
@@ -237,6 +237,7 @@ def _result(problem: PricingProblem, plans: Sequence[PricingPlan]) -> PricingRes
 
 
 def solve(problem: PricingProblem) -> PricingResult:
+    """Return a feasible plan maximizing simulated GMV."""
     n_skus = len(problem.skus)
     n_dates = len(problem.dates)
 
@@ -244,6 +245,7 @@ def solve(problem: PricingProblem) -> PricingResult:
     for sku in problem.skus:
         tiers = legal_tiers(sku, problem.min_margin)
         if not tiers:
+            # Zeroed by the margin rule; 0% spends the least subsidy.
             tiers = ()
         legal.append(tiers)
 
@@ -324,7 +326,7 @@ def evaluate(problem: PricingProblem, decisions: list[PricingDecision]) -> Prici
         raise ValueError("决策未覆盖全部 SKU/日期组合")
 
     plans = [
-        _simulate(problem, index, tuple(row))
+        _simulate(problem, index, tuple(row))  # type: ignore[arg-type]
         for index, row in enumerate(matrix)
     ]
     return _result(problem, plans)
