@@ -299,6 +299,12 @@ def _owner() -> str:
         return "unknown"
 
 
+def _safe_print(text: str) -> None:
+    """Print console-safe text, replacing characters the console cannot encode."""
+    encoding = sys.stdout.encoding or "utf-8"
+    print(text.encode(encoding, "replace").decode(encoding))
+
+
 def run_pipeline(
     data_dir: str | Path,
     output: str | Path,
@@ -537,7 +543,7 @@ def run_all_main(argv: list[str] | None = None) -> int:
         print(f"官方检查器：{status}" + (f"；得分={report.official_score}" if report.official_score else ""))
         if report.official_summary:
             print("官方检查器输出（尾部）：")
-            print(report.official_summary)
+            _safe_print(report.official_summary)
     if not report.validation.ok:
         print(report.validation.format_text())
         return 1

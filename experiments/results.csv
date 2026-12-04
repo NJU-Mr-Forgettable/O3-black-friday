@@ -1,2 +1,5 @@
 experiment_id,run_at,owner,git_commit,strategy,seed,traffic,gmv,subsidy,score,submission,notes
 
+exp-20261203-015438-3051d2,2026-12-03T01:54:38+08:00,15588,7f660fa,optimizer,20261124,1,4246210.788540,731099.920780,,C:\Users\15588\Desktop\O3-black-friday-main\O3-black-friday-main\submissions\dev_opt.csv,
+exp-20261203-015440-eef282,2026-12-03T01:54:40+08:00,15588,7f660fa,optimizer,20261124,1,4248808.106259,735099.999489,,C:\Users\15588\Desktop\O3-black-friday-main\O3-black-friday-main\submissions\dev_opt_b735.csv,
+exp-20261203-015518-ce07b5,2026-12-03T01:55:18+08:00,15588,7f660fa,optimizer,20261124,1,4174823.799876,657599.975194,,C:\Users\15588\Desktop\O3-black-friday-main\O3-black-friday-main\submissions\official_candidate.csv,
