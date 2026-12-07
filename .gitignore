@@ -26,7 +26,23 @@ data/raw/
 *.zip
 
 # Generated artifacts and large model files
-artifacts/
+# 复现链代码入库；运行时生成的产物仍忽略
+artifacts/*
+!artifacts/review-pr1/
+!artifacts/reproduce-start/
+!artifacts/perf-main/
+!artifacts/perf-alt/
+!artifacts/perf-guard/
+!artifacts/progress-0425c64/
+artifacts/review-pr1/artifacts/
+artifacts/progress-0425c64/data/
+artifacts/progress-0425c64/artifacts/
+artifacts/perf-main/*.csv
+artifacts/perf-main/*.json
+artifacts/perf-alt/*.csv
+artifacts/perf-alt/*.json
+artifacts/perf-guard/*.csv
+artifacts/perf-guard/*.json
 models/
 *.pkl
 *.joblib

@@ -1,0 +1,12 @@
+{
+  "recent_days": 7,
+  "heat_half_life_days": 4.0,
+  "heat_shrinkage_units": 30.0,
+  "minimum_band_ratio": 0.2,
+  "promo_peak_scale": 1.0,
+  "variant": "sales-pooled-heat",
+  "cart_heat_weight": 0.9,
+  "category_price_weight": 0.25,
+  "promo_curve_contrast": 0.8,
+  "deep_discount_scale": 0.8
+}
